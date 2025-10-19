@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All AI Tools Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    header {
+      background: #161d2d;
+      color: #fff;
+      text-align: center;
+      padding: 2rem 0 1.2rem 0;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2.3rem;
+      letter-spacing: 2px;
+    }
+    header p {
+      margin: 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      max-width: 1100px;
+      margin: 44px auto;
+      justify-content: center;
+      padding: 0 18px 40px 18px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08), 0 1.5px 6px rgba(30,80,170,0.04);
+      padding: 32px 26px;
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.18s, box-shadow 0.18s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-7px) scale(1.045);
+      box-shadow: 0 8px 30px rgba(30,80,170,0.12);
+    }
+    .ai-icon {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 22px;
+      border-radius: 25%;
+      background: linear-gradient(135deg, #cfdef3 38%, #c7ffd8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+    .card-title {
+      font-size: 1.17rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #1b2845;
+      letter-spacing: 0.5px;
+    }
+    .card-desc {
+      font-size: 0.98rem;
+      color: #5a6577;
+      margin-bottom: 16px;
+      opacity: 0.85;
+    }
+    .ai-link {
+      display: inline-block;
+      padding: 8px 24px;
+      background: linear-gradient(90deg, #6758f8 40%, #18a1cf 90%);
+      color: #fff;
+      border-radius: 24px;
+      font-weight: 600;
+      font-size: 1.01rem;
+      text-decoration: none;
+      transition: background 0.16s;
+      box-shadow: 0 2px 8px rgba(120, 80, 220, 0.08);
+      margin-top: 5px;
+    }
+    .ai-link:hover {
+      background: linear-gradient(90deg, #5230ae 40%, #0978b3 100%);
+    }
+    @media (max-width: 700px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+      }
+      .card {
+        width: 93vw;
+        padding: 28px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌐 All AI Tools Dashboard</h1>
+    <p>Access all your favorite AI platforms from one stylish page!</p>
+  </header>
+  <div class="container">
+    <div class="card">
+      <div class="ai-icon">🤖</div>
+      <div class="card-title">ChatGPT</div>
+      <div class="card-desc">Conversational AI by OpenAI</div>
+      <a class="ai-link" href="https://chat.openai.com/" target="_blank">Go to ChatGPT</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🟣</div>
+      <div class="card-title">Claude</div>
+      <div class="card-desc">Next-gen assistant by Anthropic</div>
+      <a class="ai-link" href="https://claude.ai/" target="_blank">Go to Claude</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🔵</div>
+      <div class="card-title">Gemini</div>
+      <div class="card-desc">Google's Advanced AI (Gemini)</div>
+      <a class="ai-link" href="https://gemini.google.com/" target="_blank">Go to Gemini</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🔎</div>
+      <div class="card-title">Perplexity</div>
+      <div class="card-desc">AI-powered research assistant</div>
+      <a class="ai-link" href="https://www.perplexity.ai/" target="_blank">Go to Perplexity</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🟢</div>
+      <div class="card-title">Bing AI</div>
+      <div class="card-desc">Microsoft's AI search & chat</div>
+      <a class="ai-link" href="https://www.bing.com/search?q=Bing+AI&showconv=1" target="_blank">Go to Bing AI</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🌱</div>
+      <div class="card-title">Seedream</div>
+      <div class="card-desc">AI workflow & fast app builder</div>
+      <a class="ai-link" href="https://seedream.ai/" target="_blank">Go to Seedream</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🔷</div>
+      <div class="card-title">Phind</div>
+      <div class="card-desc">Developer AI search & code help</div>
+      <a class="ai-link" href="https://www.phind.com/" target="_blank">Go to Phind</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🧩</div>
+      <div class="card-title">Poe</div>
+      <div class="card-desc">Aggregate & chat with multiple AIs</div>
+      <a class="ai-link" href="https://poe.com/" target="_blank">Go to Poe</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🧠</div>
+      <div class="card-title">DeepMind</div>
+      <div class="card-desc">Google DeepMind AI research</div>
+      <a class="ai-link" href="https://www.deepmind.com/" target="_blank">Go to DeepMind</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">💬</div>
+      <div class="card-title">HuggingFace Chat</div>
+      <div class="card-desc">Open-source AI chat platform</div>
+      <a class="ai-link" href="https://huggingface.co/chat/" target="_blank">Go to HuggingFace Chat</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🔬</div>
+      <div class="card-title">Google Labs</div>
+      <div class="card-desc">Experimental Google AI tools</div>
+      <a class="ai-link" href="https://labs.google.com/search" target="_blank">Go to Google Labs</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">🦾</div>
+      <div class="card-title">You.com AI</div>
+      <div class="card-desc">AI search & content generation</div>
+      <a class="ai-link" href="https://you.com/" target="_blank">Go to You.com AI</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">✍️</div>
+      <div class="card-title">Writesonic</div>
+      <div class="card-desc">Generate marketing & creative content</div>
+      <a class="ai-link" href="https://writesonic.com/" target="_blank">Go to Writesonic</a>
+    </div>
+    <div class="card">
+      <div class="ai-icon">📝</div>
+      <div class="card-title">Jasper AI</div>
+      <div class="card-desc">AI copywriting & content tool</div>
+      <a class="ai-link" href="https://www.jasper.ai/" target="_blank">Go to Jasper AI</a>
+    </div>
+  </div>
+</body>
+</html>
