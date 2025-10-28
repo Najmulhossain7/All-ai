@@ -1,204 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>All AI Tools Dashboard</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Tools Dashboard</title>
+
   <style>
+    :root {
+      --bg-light: #f4f7fb;
+      --bg-dark: #121212;
+      --card-light: #fff;
+      --card-dark: #1e1e1e;
+      --text-light: #222;
+      --text-dark: #ddd;
+      --accent: #6c63ff;
+      --gradient: linear-gradient(120deg, #6c63ff, #38bdf8);
+    }
+
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+      font-family: 'Segoe UI', sans-serif;
       margin: 0;
       padding: 0;
-      min-height: 100vh;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: background 0.3s, color 0.3s;
     }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
     header {
-      background: #161d2d;
-      color: #fff;
+      background: var(--gradient);
+      color: white;
       text-align: center;
-      padding: 2rem 0 1.2rem 0;
-      letter-spacing: 1px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      padding: 2rem 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
+
     header h1 {
       margin: 0 0 0.5rem 0;
-      font-size: 2.3rem;
-      letter-spacing: 2px;
+      font-size: 2rem;
     }
-    header p {
-      margin: 0;
-      font-size: 1.1rem;
-      opacity: 0.9;
-    }
-    .container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 32px;
-      max-width: 1100px;
-      margin: 44px auto;
-      justify-content: center;
-      padding: 0 18px 40px 18px;
-    }
-    .card {
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.08), 0 1.5px 6px rgba(30,80,170,0.04);
-      padding: 32px 26px;
-      width: 260px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+
+    .controls {
       text-align: center;
-      transition: transform 0.18s, box-shadow 0.18s;
+      margin: 1.2rem auto;
+    }
+
+    .search-box {
+      padding: 0.6rem 1rem;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      width: 260px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .toggle-btn {
+      margin-left: 10px;
+      padding: 0.6rem 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: var(--gradient);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 16px;
+    }
+
+    .group {
+      margin-bottom: 2rem;
+    }
+
+    .group h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .card {
+      background: var(--card-light);
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.2s, background 0.3s;
+      position: relative;
+    }
+
+    body.dark .card {
+      background: var(--card-dark);
+      box-shadow: 0 4px 15px rgba(255,255,255,0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .ai-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    .tooltip {
+      visibility: hidden;
+      background-color: rgba(0,0,0,0.75);
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px 8px;
+      position: absolute;
+      z-index: 1;
+      top: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover .tooltip {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    details {
+      margin-top: 10px;
+      background: rgba(0,0,0,0.04);
+      border-radius: 10px;
+      padding: 8px;
       cursor: pointer;
     }
-    .card:hover {
-      transform: translateY(-7px) scale(1.045);
-      box-shadow: 0 8px 30px rgba(30,80,170,0.12);
+
+    body.dark details {
+      background: rgba(255,255,255,0.08);
     }
-    .ai-icon {
-      width: 54px;
-      height: 54px;
-      margin-bottom: 22px;
-      border-radius: 25%;
-      background: linear-gradient(135deg, #cfdef3 38%, #c7ffd8 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-    }
-    .card-title {
-      font-size: 1.17rem;
-      font-weight: bold;
-      margin-bottom: 10px;
-      color: #1b2845;
-      letter-spacing: 0.5px;
-    }
-    .card-desc {
-      font-size: 0.98rem;
-      color: #5a6577;
-      margin-bottom: 16px;
-      opacity: 0.85;
-    }
+
     .ai-link {
       display: inline-block;
-      padding: 8px 24px;
-      background: linear-gradient(90deg, #6758f8 40%, #18a1cf 90%);
-      color: #fff;
-      border-radius: 24px;
-      font-weight: 600;
-      font-size: 1.01rem;
+      margin-top: 8px;
+      padding: 8px 18px;
+      border-radius: 20px;
       text-decoration: none;
-      transition: background 0.16s;
-      box-shadow: 0 2px 8px rgba(120, 80, 220, 0.08);
-      margin-top: 5px;
+      color: white;
+      background: var(--gradient);
+      font-weight: 600;
+      transition: 0.2s;
     }
+
     .ai-link:hover {
-      background: linear-gradient(90deg, #5230ae 40%, #0978b3 100%);
+      transform: scale(1.05);
     }
+
+    .rating {
+      margin-top: 10px;
+    }
+
+    .rating span {
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #ccc;
+    }
+
+    .rating span.active {
+      color: gold;
+    }
+
     @media (max-width: 700px) {
-      .container {
-        flex-direction: column;
-        align-items: center;
-        gap: 22px;
+      header h1 {
+        font-size: 1.6rem;
       }
-      .card {
-        width: 93vw;
-        padding: 28px 10px;
+      .search-box {
+        width: 70%;
       }
     }
   </style>
 </head>
+
 <body>
   <header>
-    <h1>🌐 All AI Tools Dashboard</h1>
-    <p>Access all your favorite AI platforms from one stylish page!</p>
+    <h1>🌐 AI Tools Dashboard</h1>
+    <p>Discover, explore, and rate the best AI tools for your needs.</p>
   </header>
-  <div class="container">
-    <div class="card">
-      <div class="ai-icon">🤖</div>
-      <div class="card-title">ChatGPT</div>
-      <div class="card-desc">Conversational AI by OpenAI</div>
-      <a class="ai-link" href="https://chat.openai.com/" target="_blank">Go to ChatGPT</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🟣</div>
-      <div class="card-title">Claude</div>
-      <div class="card-desc">Next-gen assistant by Anthropic</div>
-      <a class="ai-link" href="https://claude.ai/" target="_blank">Go to Claude</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🔵</div>
-      <div class="card-title">Gemini</div>
-      <div class="card-desc">Google's Advanced AI (Gemini)</div>
-      <a class="ai-link" href="https://gemini.google.com/" target="_blank">Go to Gemini</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🔎</div>
-      <div class="card-title">Perplexity</div>
-      <div class="card-desc">AI-powered research assistant</div>
-      <a class="ai-link" href="https://www.perplexity.ai/" target="_blank">Go to Perplexity</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🟢</div>
-      <div class="card-title">Bing AI</div>
-      <div class="card-desc">Microsoft's AI search & chat</div>
-      <a class="ai-link" href="https://www.bing.com/search?q=Bing+AI&showconv=1" target="_blank">Go to Bing AI</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🌱</div>
-      <div class="card-title">Seedream</div>
-      <div class="card-desc">AI workflow & fast app builder</div>
-      <a class="ai-link" href="https://seedream.ai/" target="_blank">Go to Seedream</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🔷</div>
-      <div class="card-title">Phind</div>
-      <div class="card-desc">Developer AI search & code help</div>
-      <a class="ai-link" href="https://www.phind.com/" target="_blank">Go to Phind</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🧩</div>
-      <div class="card-title">Poe</div>
-      <div class="card-desc">Aggregate & chat with multiple AIs</div>
-      <a class="ai-link" href="https://poe.com/" target="_blank">Go to Poe</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🧠</div>
-      <div class="card-title">DeepMind</div>
-      <div class="card-desc">Google DeepMind AI research</div>
-      <a class="ai-link" href="https://www.deepmind.com/" target="_blank">Go to DeepMind</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">💬</div>
-      <div class="card-title">HuggingFace Chat</div>
-      <div class="card-desc">Open-source AI chat platform</div>
-      <a class="ai-link" href="https://huggingface.co/chat/" target="_blank">Go to HuggingFace Chat</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🔬</div>
-      <div class="card-title">Google Labs</div>
-      <div class="card-desc">Experimental Google AI tools</div>
-      <a class="ai-link" href="https://labs.google.com/search" target="_blank">Go to Google Labs</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">🦾</div>
-      <div class="card-title">You.com AI</div>
-      <div class="card-desc">AI search & content generation</div>
-      <a class="ai-link" href="https://you.com/" target="_blank">Go to You.com AI</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">✍️</div>
-      <div class="card-title">Writesonic</div>
-      <div class="card-desc">Generate marketing & creative content</div>
-      <a class="ai-link" href="https://writesonic.com/" target="_blank">Go to Writesonic</a>
-    </div>
-    <div class="card">
-      <div class="ai-icon">📝</div>
-      <div class="card-title">Jasper AI</div>
-      <div class="card-desc">AI copywriting & content tool</div>
-      <a class="ai-link" href="https://www.jasper.ai/" target="_blank">Go to Jasper AI</a>
-    </div>
+
+  <div class="controls">
+    <input type="text" class="search-box" id="search" placeholder="🔍 Search AI tools..." />
+    <button class="toggle-btn" id="themeToggle">🌙 Dark Mode</button>
   </div>
+
+  <div id="dashboard">
+
+    <!-- CHATBOTS -->
+    <section class="group" data-group="chatbots">
+      <h2>💬 Chat & Assistant AIs</h2>
+      <div class="container">
+        <div class="card" data-name="ChatGPT">
+          <span class="tooltip">OpenAI Chat Assistant</span>
+          <div class="ai-icon">🤖</div>
+          <div class="card-title">ChatGPT</div>
+          <div class="card-desc">Conversational AI by OpenAI</div>
+          <details><summary>Learn more</summary><p>Best for brainstorming, coding, and writing assistance.</p></details>
+          <a class="ai-link" href="https://chat.openai.com/" target="_blank">Visit</a>
+          <div class="rating" data-id="ChatGPT"></div>
+        </div>
+
+        <div class="card" data-name="Claude">
+          <span class="tooltip">Anthropic’s thoughtful AI</span>
+          <div class="ai-icon">🟣</div>
+          <div class="card-title">Claude</div>
+          <div class="card-desc">Next-gen AI by Anthropic</div>
+          <details><summary>Learn more</summary><p>Excellent for summarization and long document reasoning.</p></details>
+          <a class="ai-link" href="https://claude.ai/" target="_blank">Visit</a>
+          <div class="rating" data-id="Claude"></div>
+        </div>
+
+        <div class="card" data-name="Gemini">
+          <span class="tooltip">Google’s multimodal assistant</span>
+          <div class="ai-icon">🔵</div>
+          <div class="card-title">Gemini</div>
+          <div class="card-desc">Google AI Chatbot & Productivity Tool</div>
+          <details><summary>Learn more</summary><p>Integrates with Google apps for seamless workflow.</p></details>
+          <a class="ai-link" href="https://gemini.google.com/" target="_blank">Visit</a>
+          <div class="rating" data-id="Gemini"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPERS -->
+    <section class="group" data-group="developers">
+      <h2>🧠 For Developers</h2>
+      <div class="container">
+        <div class="card" data-name="Phind">
+          <span class="tooltip">Developer-focused AI search</span>
+          <div class="ai-icon">💡</div>
+          <div class="card-title">Phind</div>
+          <div class="card-desc">Code & technical search engine</div>
+          <details><summary>Learn more</summary><p>Great for debugging and programming queries.</p></details>
+          <a class="ai-link" href="https://www.phind.com/" target="_blank">Visit</a>
+          <div class="rating" data-id="Phind"></div>
+        </div>
+
+        <div class="card" data-name="Seedream">
+          <span class="tooltip">AI App Builder Platform</span>
+          <div class="ai-icon">🌱</div>
+          <div class="card-title">Seedream</div>
+          <div class="card-desc">AI workflow & app builder</div>
+          <details><summary>Learn more</summary><p>Create AI-powered apps visually and deploy quickly.</p></details>
+          <a class="ai-link" href="https://seedream.ai/" target="_blank">Visit</a>
+          <div class="rating" data-id="Seedream"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT CREATION -->
+    <section class="group" data-group="content">
+      <h2>✍️ For Content Creation</h2>
+      <div class="container">
+        <div class="card" data-name="Jasper">
+          <span class="tooltip">AI copywriting assistant</span>
+          <div class="ai-icon">📝</div>
+          <div class="card-title">Jasper AI</div>
+          <div class="card-desc">AI for content & marketing writing</div>
+          <details><summary>Learn more</summary><p>Helps businesses create high-quality marketing content.</p></details>
+          <a class="ai-link" href="https://www.jasper.ai/" target="_blank">Visit</a>
+          <div class="rating" data-id="Jasper"></div>
+        </div>
+
+        <div class="card" data-name="Writesonic">
+          <span class="tooltip">Marketing content generator</span>
+          <div class="ai-icon">✍️</div>
+          <div class="card-title">Writesonic</div>
+          <div class="card-desc">Creative & ad copy generator</div>
+          <details><summary>Learn more</summary><p>Quickly create SEO-optimized articles and posts.</p></details>
+          <a class="ai-link" href="https://writesonic.com/" target="_blank">Visit</a>
+          <div class="rating" data-id="Writesonic"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="group" data-group="research">
+      <h2>🔬 Research & Discovery</h2>
+      <div class="container">
+        <div class="card" data-name="Perplexity">
+          <span class="tooltip">AI research assistant</span>
+          <div class="ai-icon">🔎</div>
+          <div class="card-title">Perplexity</div>
+          <div class="card-desc">AI-powered factual search</div>
+          <details><summary>Learn more</summary><p>Get summarized and cited web-based answers.</p></details>
+          <a class="ai-link" href="https://www.perplexity.ai/" target="_blank">Visit</a>
+          <div class="rating" data-id="Perplexity"></div>
+        </div>
+
+        <div class="card" data-name="DeepMind">
+          <span class="tooltip">AI research pioneer</span>
+          <div class="ai-icon">🧩</div>
+          <div class="card-title">DeepMind</div>
+          <div class="card-desc">Google DeepMind research lab</div>
+          <details><summary>Learn more</summary><p>AI innovation leader in healthcare and science.</p></details>
+          <a class="ai-link" href="https://deepmind.google/" target="_blank">Visit</a>
+          <div class="rating" data-id="DeepMind"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTIVITY -->
+    <section class="group" data-group="productivity">
+      <h2>⚙️ Productivity & Search</h2>
+      <div class="container">
+        <div class="card" data-name="You.com">
+          <span class="tooltip">All-in-one AI search</span>
+          <div class="ai-icon">🦾</div>
+          <div class="card-title">You.com AI</div>
+          <div class="card-desc">AI-powered search & writing</div>
+          <details><summary>Learn more</summary><p>Blend of search engine and generative assistant.</p></details>
+          <a class="ai-link" href="https://you.com/" target="_blank">Visit</a>
+          <div class="rating" data-id="You.com"></div>
+        </div>
+
+        <div class="card" data-name="Bing AI">
+          <span class="tooltip">Microsoft Copilot Search</span>
+          <div class="ai-icon">🟢</div>
+          <div class="card-title">Bing AI</div>
+          <div class="card-desc">Microsoft Copilot Chat & Search</div>
+          <details><summary>Learn more</summary><p>Integrated AI search with web and image results.</p></details>
+          <a class="ai-link" href="https://bing.com" target="_blank">Visit</a>
+          <div class="rating" data-id="Bing AI"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Theme Toggle
+    const toggleBtn = document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      toggleBtn.textContent =
+        document.body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+    });
+
+    // Search Filter
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        card.style.display = name.includes(query) ? 'block' : 'none';
+      });
+    });
+
+    // Rating System
+    document.querySelectorAll('.rating').forEach(container => {
+      const id = container.dataset.id;
+      const saved = localStorage.getItem('rating-' + id) || 0;
+      for (let i = 1; i <= 5; i++) {
+        const star = document.createElement('span');
+        star.innerHTML = '★';
+        if (i <= saved) star.classList.add('active');
+        star.addEventListener('click', () => {
+          localStorage.setItem('rating-' + id, i);
+          container.querySelectorAll('span').forEach((s, idx) =>
+            s.classList.toggle('active', idx < i)
+          );
+        });
+        container.appendChild(star);
+      }
+    });
+  </script>
 </body>
 </html>
